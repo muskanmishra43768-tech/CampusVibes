@@ -1488,3 +1488,164 @@ body {
     opacity: 0.25;
     pointer-events: none;
 }
+/* =====================================
+   CAMPUSVIBE - PREMIUM ANIMATIONS
+===================================== */
+
+/* Floating decorations */
+
+@keyframes floatDecoration {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(8deg);
+    }
+}
+
+@keyframes softGlow {
+    0%, 100% {
+        box-shadow: 0 10px 25px rgba(201, 110, 75, 0.08);
+    }
+
+    50% {
+        box-shadow: 0 15px 35px rgba(201, 110, 75, 0.19);
+    }
+}
+
+.hero-art .spark {
+    animation: floatDecoration 4s ease-in-out infinite;
+}
+
+.hero-art .s2 {
+    animation-delay: 1s;
+}
+
+.floating-note {
+    animation: floatDecoration 5s ease-in-out infinite;
+}
+
+.note-two {
+    animation-delay: 1.5s;
+}
+
+/* Event cards premium look */
+
+.event-card {
+    border: 1px solid #f0d9ca;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 40px rgba(155, 85, 55, 0.16);
+}
+
+.event-cover {
+    position: relative;
+    overflow: hidden;
+}
+
+.event-cover .pill {
+    background: rgba(255, 250, 244, 0.9);
+    padding: 8px 13px;
+    border-radius: 30px;
+}
+
+.event-cover::after {
+    animation: floatDecoration 4s ease-in-out infinite;
+}
+
+/* Colourful category badges */
+
+.event-card:nth-child(4n+1) .event-cover {
+    background: linear-gradient(135deg, #f8d9c7, #edaa8b);
+}
+
+.event-card:nth-child(4n+2) .event-cover {
+    background: linear-gradient(135deg, #d8e9f1, #a9cbd9);
+}
+
+.event-card:nth-child(4n+3) .event-cover {
+    background: linear-gradient(135deg, #e1eadb, #b9d1b0);
+}
+
+.event-card:nth-child(4n) .event-cover {
+    background: linear-gradient(135deg, #f5e5c9, #e8c58d);
+}
+
+/* Event information */
+
+.event-info h3 {
+    transition: color 0.25s ease;
+}
+
+.event-card:hover .event-info h3 {
+    color: #bd6344;
+}
+
+.event-info .text-link {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.event-card:hover .text-link {
+    transform: translateX(5px);
+}
+
+/* Beautiful buttons */
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 10px 22px rgba(201, 110, 75, 0.28);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* Feature cards */
+
+.feature-box {
+    transition: all 0.35s ease;
+}
+
+.feature-box:hover {
+    transform: translateY(-8px);
+    border-color: #e9b092;
+}
+
+/* Dashboard cards */
+
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    animation: softGlow 2s infinite;
+}
+
+/* Smooth appearance */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
