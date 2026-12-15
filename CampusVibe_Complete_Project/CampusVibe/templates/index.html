@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Discover Campus Events{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">YOUR CAMPUS. YOUR MOMENT.</span><h1>Make campus<br><em>unforgettable.</em></h1><p>Find your people, discover exciting events and turn ordinary college days into stories worth telling.</p>
+ <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('events') }}">Explore events <span>↗</span></a><a class="btn btn-ghost" href="{{ url_for('signup') }}">Join the vibe</a></div>
+ <div class="hero-proof"><div class="avatar-stack"><b>A</b><b>R</b><b>S</b><b>+</b></div><span>Good things happen when campus comes together.</span></div></div>
+ <div class="hero-art"><div class="sun-disc"></div><div class="art-card art-main"><span class="pill">CAMPUS LIFE</span><div class="art-symbol">✺</div><h3>Ideas meet<br>good energy.</h3><span class="art-date">MAKE YOUR NEXT MEMORY</span></div><div class="floating-note note-one">✦ Discover something new</div><div class="floating-note note-two">↗ Your next big moment</div><div class="spark s1">✳</div><div class="spark s2">✦</div></div>
+</section>
+<section class="section-head"><div><span class="eyebrow">WHAT'S HAPPENING</span><h2>Events worth showing up for.</h2></div><a class="text-link" href="{{ url_for('events') }}">View all events ↗</a></section>
+<div class="event-grid">{% for event in events %}<article class="event-card"><div class="event-cover cover-{{ loop.index % 4 }}"><span class="pill">{{ event.category }}</span><span class="cover-icon">{% if event.category == 'Technical' %}⌘{% elif event.category == 'Sports' %}↗{% elif event.category == 'Cultural' %}✺{% else %}✦{% endif %}</span></div><div class="event-info"><div class="event-date">{{ event.event_date.strftime('%d %b %Y') }} · {{ event.event_time }}</div><h3>{{ event.title }}</h3><p>{{ event.venue }}</p><a class="text-link" href="{{ url_for('event_detail', event_id=event.id) }}">View details ↗</a></div></article>{% else %}<div class="empty-state">No events published yet. Check back soon!</div>{% endfor %}</div>
+<section class="join-banner"><div><span class="eyebrow light">DON'T JUST HEAR ABOUT IT</span><h2>Your next campus story<br>starts here.</h2></div><a class="btn btn-light" href="{{ url_for('signup') }}">Create your account ↗</a></section>
+{% endblock %}
