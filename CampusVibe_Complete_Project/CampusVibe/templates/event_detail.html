@@ -1,3 +1,118 @@
-{% extends "base.html" %}{% block title %}{{ event.title }}{% endblock %}{% block content %}
-<div class="detail-layout"><div><span class="eyebrow">{{ event.category }} · EVENT</span><h1 class="detail-title">{{ event.title }}</h1><p class="lead">{{ event.description }}</p><div class="detail-meta"><div><small>DATE</small><b>{{ event.event_date.strftime('%d %B %Y') }}</b></div><div><small>TIME</small><b>{{ event.event_time }}</b></div><div><small>VENUE</small><b>{{ event.venue }}</b></div><div><small>SEATS</small><b>{{ event.capacity - event.registrations|length }} remaining</b></div></div></div>
-<aside class="register-card"><span class="eyebrow">SAVE YOUR SPOT</span><h2>Be part of it.</h2>{% if registered %}<p>You are already registered for this event.</p><a class="btn btn-primary full" href="{{ url_for('my_events') }}">View my events</a>{% elif current_user and current_user.role=='student' %}<form method="post" action="{{ url_for('register_event', event_id=event.id) }}"><label>Team name <small>(optional)</small></label><input name="team_name" placeholder="Enter team name"><button class="btn btn-primary full">Register now ↗</button></form>{% elif not current_user %}<p>Log in as a student to register.</p><a class="btn btn-primary full" href="{{ url_for('login') }}">Login to register</a>{% else %}<p>Student accounts can register for events.</p>{% endif %}<small class="muted">Registration is subject to available capacity.</small></aside></div>{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block content %}
+
+<div class="detail-layout">
+
+    <div>
+
+        <span class="eyebrow">
+            {{ event.category }} · EVENT
+        </span>
+
+        <h1 class="detail-title">
+            {{ event.title }}
+        </h1>
+
+        <p class="lead">
+            {{ event.description }}
+        </p>
+
+
+        <div class="detail-meta">
+
+            <div>
+                <small>DATE</small>
+                <b>{{ event.event_date.strftime('%d %B %Y') }}</b>
+            </div>
+
+            <div>
+                <small>TIME</small>
+                <b>{{ event.event_time }}</b>
+            </div>
+
+            <div>
+                <small>VENUE</small>
+                <b>{{ event.venue }}</b>
+            </div>
+
+            <div>
+                <small>SEATS</small>
+                <b>
+                    {{ event.capacity - event.registrations|length }}
+                    remaining
+                </b>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- REGISTRATION CARD -->
+    <aside class="register-card">
+
+        <span class="eyebrow">SAVE YOUR SPOT</span>
+
+        <h2>Be part of it.</h2>
+
+
+        {% if registered %}
+
+            <p>You are already registered for this event.</p>
+
+            <a class="btn btn-primary full"
+               href="{{ url_for('my_events') }}">
+                View my events
+            </a>
+
+
+        {% elif current_user and current_user.role == 'student' %}
+
+            <form method="post"
+                  action="{{ url_for('register_event', event_id=event.id) }}">
+
+                <label>
+                    Team name <small>(optional)</small>
+                </label>
+
+                <input
+                    name="team_name"
+                    placeholder="Enter team name"
+                >
+
+                <button type="submit" class="btn btn-primary full">
+                    Register now ↗
+                </button>
+
+            </form>
+
+
+        {% elif not current_user %}
+
+            <p>Log in as a student to register.</p>
+
+            <a class="btn btn-primary full"
+               href="{{ url_for('login') }}">
+                Login to register
+            </a>
+
+
+        {% else %}
+
+            <p>Student accounts can register for events.</p>
+
+        {% endif %}
+
+
+        <small class="muted">
+            Registration is subject to available capacity.
+        </small>
+
+    </aside>
+
+</div>
+
+{% endblock %}

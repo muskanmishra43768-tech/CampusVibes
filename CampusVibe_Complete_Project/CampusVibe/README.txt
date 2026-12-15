@@ -1,33 +1,135 @@
-CAMPUSVIBE - College Event Management System
-=============================================
+==================================================
+              CAMPUSVIBE
+       SMART COLLEGE EVENT MANAGEMENT
+==================================================
 
-1) Extract the ZIP file.
-2) Open the CampusVibe folder in VS Code.
-3) Open Terminal in VS Code.
-4) Create and activate virtual environment (Windows):
+PROJECT DESCRIPTION
+-------------------
 
-   python -m venv venv
-   venv\Scripts\activate
+CampusVibe is a web-based Smart College Event
+Management System developed to manage college
+events and student participation.
 
-5) Install dependencies:
+The system provides separate access for students,
+event organizers and administrators.
 
-   pip install -r requirements.txt
 
-6) Run:
+TECHNOLOGIES USED
+-----------------
 
-   python app.py
+Frontend:
+- HTML
+- CSS
+- JavaScript
+- Bootstrap (if used in templates)
 
-7) Open http://127.0.0.1:5000
+Backend:
+- Python
+- Flask
 
-DEMO ADMIN LOGIN
-Email: admin@campusvibe.local
-Password: Admin@12345
+Database:
+- SQLite (Local Development)
+- PostgreSQL (Production Deployment)
 
-IMPORTANT:
-- Change the demo admin password and SECRET_KEY before deployment.
-- Admin can promote a registered user to Organizer from Admin > Manage Users.
-- Organizers submit event proposals; admin approves them.
-- QR check-in is performed by opening the QR pass link while logged in as the event's organizer or admin.
-- Certificates are unlocked after attendance is marked.
-- This is a functional academic starter project. Configure production security, HTTPS,
-  backups, email delivery and real QR scanner hardware/workflow before public deployment.
+Libraries:
+- Flask-SQLAlchemy
+- Werkzeug
+- QR Code
+- ReportLab
+- Gunicorn
+
+
+PROJECT STRUCTURE
+-----------------
+
+CampusVibe/
+|
+|-- app.py
+|-- requirements.txt
+|-- README.txt
+|
+|-- instance/
+|   |-- campusvibe.db
+|
+|-- certificates/
+|
+|-- qr_codes/
+|
+|-- static/
+|   |-- css/
+|   |-- js/
+|   |-- uploads/
+|
+|-- templates/
+    |-- base.html
+    |-- index.html
+    |-- about.html
+    |-- login.html
+    |-- signup.html
+    |-- events.html
+    |-- event_detail.html
+    |-- student_dashboard.html
+    |-- organizer_dashboard.html
+    |-- admin_dashboard.html
+    |-- event_form.html
+    |-- users.html
+    |-- contact.html
+    |-- message.html
+
+
+FEATURES
+--------
+
+1. Student Registration and Login
+2. Student Dashboard
+3. Event Browsing
+4. Event Registration
+5. Organizer Dashboard
+6. Event Creation and Management
+7. Admin Dashboard
+8. Event Approval and Rejection
+9. User Role Management
+10. QR Code Digital Event Pass
+11. Attendance Check-in
+12. PDF Participation Certificate
+13. Event Feedback
+
+
+LOCAL SETUP
+-----------
+
+Step 1: Open the project folder in VS Code.
+
+Step 2: Open the terminal.
+
+Step 3: Create a virtual environment.
+
+Command:
+
+python -m venv venv
+
+
+Step 4: Activate the environment.
+
+Windows:
+
+venv\Scripts\activate
+
+
+Step 5: Install dependencies.
+
+Command:
+
+pip install -r requirements.txt
+
+
+Step 6: Run the application.
+
+Command:
+
+python app.py
+
+
+Step 7: Open the website in browser.
+
+http://127.0.0.1:5000

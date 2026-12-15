@@ -1,2 +1,79 @@
-{% extends "base.html" %}{% block title %}Manage Users{% endblock %}{% block content %}
-<div class="form-page"><span class="eyebrow">ADMIN TOOLS</span><h1>Manage <em>people.</em></h1><div class="table-card">{% for user in users %}<div class="registration-row"><div class="grow"><h3>{{ user.name }}</h3><p>{{ user.email }} · {{ user.college }}</p></div><span class="status approved">{{ user.role }}</span><form class="role-form" method="post"><input type="hidden" name="email" value="{{ user.email }}"><select name="role"><option value="student" {% if user.role=='student' %}selected{% endif %}>Student</option><option value="organizer" {% if user.role=='organizer' %}selected{% endif %}>Organizer</option><option value="admin" {% if user.role=='admin' %}selected{% endif %}>Admin</option></select><button class="btn btn-outline btn-small">Update</button></form></div>{% endfor %}</div></div>{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <span class="eyebrow">ADMIN TOOLS</span>
+
+    <h1>
+        Manage <em>people.</em>
+    </h1>
+
+
+    <div class="table-card">
+
+        {% for user in users %}
+
+        <div class="registration-row">
+
+            <div class="grow">
+
+                <h3>{{ user.name }}</h3>
+
+                <p>
+                    {{ user.email }} · {{ user.college }}
+                </p>
+
+            </div>
+
+
+            <span class="status approved">
+                {{ user.role }}
+            </span>
+
+
+            <form class="role-form" method="post">
+
+                <input
+                    type="hidden"
+                    name="email"
+                    value="{{ user.email }}"
+                >
+
+                <select name="role">
+
+                    <option value="student"
+                        {% if user.role == 'student' %}selected{% endif %}>
+                        Student
+                    </option>
+
+                    <option value="organizer"
+                        {% if user.role == 'organizer' %}selected{% endif %}>
+                        Organizer
+                    </option>
+
+                    <option value="admin"
+                        {% if user.role == 'admin' %}selected{% endif %}>
+                        Admin
+                    </option>
+
+                </select>
+
+                <button type="submit" class="btn btn-outline btn-small">
+                    Update
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

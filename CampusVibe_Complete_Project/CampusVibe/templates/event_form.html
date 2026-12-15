@@ -1,2 +1,123 @@
-{% extends "base.html" %}{% block title %}{{ 'Edit' if event else 'Create' }} Event{% endblock %}{% block content %}
-<div class="form-page"><span class="eyebrow">EVENT STUDIO</span><h1>{{ 'Edit your' if event else 'Bring your idea to' }} <em>life.</em></h1><form class="form-card wide" method="post"><label>Event title</label><input name="title" required value="{{ event.title if event else '' }}"><label>Category</label><select name="category">{% for c in ['Technical','Cultural','Sports','Workshop','Seminar','Other'] %}<option {% if event and event.category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><label>Description</label><textarea name="description" rows="5" required>{{ event.description if event else '' }}</textarea><div class="form-two"><div><label>Venue</label><input name="venue" required value="{{ event.venue if event else '' }}"></div><div><label>Capacity</label><input type="number" min="1" name="capacity" value="{{ event.capacity if event else 100 }}" required></div></div><div class="form-two"><div><label>Date</label><input type="date" name="event_date" min="{{ today.isoformat() }}" value="{{ event.event_date.isoformat() if event else '' }}" required></div><div><label>Time</label><input name="event_time" value="{{ event.event_time if event else '10:00 AM' }}" required></div></div><button class="btn btn-primary full">{{ 'Save changes' if event else 'Submit event' }} ↗</button></form></div>{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit' if event else 'Create' }} Event{% endblock %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <span class="eyebrow">EVENT STUDIO</span>
+
+    <h1>
+        {{ 'Edit your' if event else 'Bring your idea to' }}
+        <em>life.</em>
+    </h1>
+
+
+    <form class="form-card wide" method="post">
+
+        <label>Event title</label>
+
+        <input
+            type="text"
+            name="title"
+            required
+            value="{{ event.title if event else '' }}"
+        >
+
+
+        <label>Category</label>
+
+        <select name="category">
+
+            {% for c in ['Technical', 'Cultural', 'Sports', 'Workshop', 'Seminar', 'Other'] %}
+
+            <option {% if event and event.category == c %}selected{% endif %}>
+                {{ c }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <label>Description</label>
+
+        <textarea name="description" rows="5" required>{{ event.description if event else '' }}</textarea>
+
+
+        <div class="form-two">
+
+            <div>
+
+                <label>Venue</label>
+
+                <input
+                    type="text"
+                    name="venue"
+                    required
+                    value="{{ event.venue if event else '' }}"
+                >
+
+            </div>
+
+            <div>
+
+                <label>Capacity</label>
+
+                <input
+                    type="number"
+                    min="1"
+                    name="capacity"
+                    value="{{ event.capacity if event else 100 }}"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="form-two">
+
+            <div>
+
+                <label>Date</label>
+
+                <input
+                    type="date"
+                    name="event_date"
+                    min="{{ today.isoformat() }}"
+                    value="{{ event.event_date.isoformat() if event else '' }}"
+                    required
+                >
+
+            </div>
+
+            <div>
+
+                <label>Time</label>
+
+                <input
+                    type="text"
+                    name="event_time"
+                    value="{{ event.event_time if event else '10:00 AM' }}"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <button type="submit" class="btn btn-primary full">
+
+            {{ 'Save changes' if event else 'Submit event' }} ↗
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

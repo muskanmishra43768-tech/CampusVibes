@@ -1,3 +1,100 @@
-{% extends "base.html" %}{% block title %}Manage Events{% endblock %}{% block content %}
-<section class="dashboard-head"><div><span class="eyebrow">ORGANIZER STUDIO</span><h1>Make it <em>happen.</em></h1><p>Create events and keep your participants in the loop.</p></div><a class="btn btn-primary" href="{{ url_for('create_event') }}">+ Create event</a></section>
-<div class="table-card"><div class="table-title"><h2>{% if current_user.role=='admin' %}All events{% else %}Your events{% endif %}</h2></div>{% for event in events %}<div class="registration-row"><div class="grow"><h3>{{ event.title }}</h3><p>{{ event.event_date.strftime('%d %b %Y') }} · {{ event.venue }} · {{ event.registrations|length }} registrations</p><small class="status {{ event.status }}">{{ event.status|capitalize }}</small></div><a class="btn btn-outline btn-small" href="{{ url_for('event_detail', event_id=event.id) }}">View</a><a class="btn btn-outline btn-small" href="{{ url_for('edit_event', event_id=event.id) }}">Edit</a><form method="post" action="{{ url_for('delete_event', event_id=event.id) }}" onsubmit="return confirm('Delete this event and its registrations?')"><button class="btn btn-danger btn-small">Delete</button></form></div>{% else %}<div class="empty-state">No events yet. Create your first event!</div>{% endfor %}</div>{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}Manage Events{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-head">
+
+    <div>
+
+        <span class="eyebrow">ORGANIZER STUDIO</span>
+
+        <h1>
+            Make it <em>happen.</em>
+        </h1>
+
+        <p>
+            Create events and keep your participants in the loop.
+        </p>
+
+    </div>
+
+    <a class="btn btn-primary" href="{{ url_for('create_event') }}">
+        + Create event
+    </a>
+
+</section>
+
+
+<div class="table-card">
+
+    <div class="table-title">
+
+        <h2>
+            {% if current_user.role == 'admin' %}
+                All events
+            {% else %}
+                Your events
+            {% endif %}
+        </h2>
+
+    </div>
+
+
+    {% for event in events %}
+
+    <div class="registration-row">
+
+        <div class="grow">
+
+            <h3>{{ event.title }}</h3>
+
+            <p>
+                {{ event.event_date.strftime('%d %b %Y') }}
+                · {{ event.venue }}
+                · {{ event.registrations|length }} registrations
+            </p>
+
+            <small class="status {{ event.status }}">
+                {{ event.status|capitalize }}
+            </small>
+
+        </div>
+
+
+        <a class="btn btn-outline btn-small"
+           href="{{ url_for('event_detail', event_id=event.id) }}">
+            View
+        </a>
+
+
+        <a class="btn btn-outline btn-small"
+           href="{{ url_for('edit_event', event_id=event.id) }}">
+            Edit
+        </a>
+
+
+        <form method="post"
+              action="{{ url_for('delete_event', event_id=event.id) }}"
+              onsubmit="return confirm('Delete this event and its registrations?')">
+
+            <button type="submit" class="btn btn-danger btn-small">
+                Delete
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        No events yet. Create your first event!
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

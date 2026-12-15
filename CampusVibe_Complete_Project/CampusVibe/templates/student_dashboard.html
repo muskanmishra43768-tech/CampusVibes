@@ -1,4 +1,141 @@
-{% extends "base.html" %}{% block title %}My Dashboard{% endblock %}{% block content %}
-<section class="dashboard-head"><div><span class="eyebrow">STUDENT SPACE</span><h1>Hey, {{ current_user.name.split(' ')[0] }}. <em>What's next?</em></h1><p>Your events, passes and campus memories in one place.</p></div><a class="btn btn-primary" href="{{ url_for('events') }}">Explore events ↗</a></section>
-<div class="stats-row"><div class="stat-card"><small>MY REGISTRATIONS</small><strong>{{ registrations|length }}</strong></div><div class="stat-card"><small>ATTENDED</small><strong>{{ registrations|selectattr('attended')|list|length }}</strong></div><div class="stat-card"><small>UPCOMING</small><strong>{{ registrations|selectattr('event.event_date','ge',today)|list|length }}</strong></div></div>
-<section class="section-head"><div><span class="eyebrow">YOUR LINEUP</span><h2>My registered events</h2></div></section><div class="table-card">{% for reg in registrations %}<div class="registration-row"><div class="mini-date"><b>{{ reg.event.event_date.strftime('%d') }}</b><small>{{ reg.event.event_date.strftime('%b') }}</small></div><div class="grow"><h3>{{ reg.event.title }}</h3><p>{{ reg.event.venue }} · {{ reg.event.event_time }}</p><small class="muted">{% if reg.attended %}Attendance marked{% else %}Registration confirmed{% endif %}</small></div><a class="btn btn-outline btn-small" href="{{ url_for('digital_pass', registration_id=reg.id) }}">QR Pass</a>{% if reg.attended %}<a class="btn btn-primary btn-small" href="{{ url_for('certificate', registration_id=reg.id) }}">Certificate</a>{% endif %}</div>{% else %}<div class="empty-state">You haven't registered for an event yet. <a href="{{ url_for('events') }}">Explore events</a>.</div>{% endfor %}</div>{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-head">
+
+    <div>
+
+        <span class="eyebrow">STUDENT SPACE</span>
+
+        <h1>
+            Hey, {{ current_user.name.split(' ')[0] }}.
+            <em>What's next?</em>
+        </h1>
+
+        <p>
+            Your events, passes and campus memories in one place.
+        </p>
+
+    </div>
+
+    <a class="btn btn-primary" href="{{ url_for('events') }}">
+        Explore events ↗
+    </a>
+
+</section>
+
+
+<!-- STUDENT STATISTICS -->
+<div class="stats-row">
+
+    <div class="stat-card">
+        <small>MY REGISTRATIONS</small>
+        <strong>{{ registrations|length }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <small>ATTENDED</small>
+        <strong>
+            {{ registrations|selectattr('attended')|list|length }}
+        </strong>
+    </div>
+
+    <div class="stat-card">
+        <small>UPCOMING</small>
+        <strong>
+            {{ registrations|selectattr('event.event_date', 'ge', today)|list|length }}
+        </strong>
+    </div>
+
+</div>
+
+
+<!-- REGISTERED EVENTS -->
+<section class="section-head">
+
+    <div>
+
+        <span class="eyebrow">YOUR LINEUP</span>
+
+        <h2>My registered events</h2>
+
+    </div>
+
+</section>
+
+
+<div class="table-card">
+
+    {% for reg in registrations %}
+
+    <div class="registration-row">
+
+        <div class="mini-date">
+
+            <b>{{ reg.event.event_date.strftime('%d') }}</b>
+
+            <small>
+                {{ reg.event.event_date.strftime('%b') }}
+            </small>
+
+        </div>
+
+
+        <div class="grow">
+
+            <h3>{{ reg.event.title }}</h3>
+
+            <p>
+                {{ reg.event.venue }} · {{ reg.event.event_time }}
+            </p>
+
+            <small class="muted">
+
+                {% if reg.attended %}
+                    Attendance marked
+                {% else %}
+                    Registration confirmed
+                {% endif %}
+
+            </small>
+
+        </div>
+
+
+        <a class="btn btn-outline btn-small"
+           href="{{ url_for('digital_pass', registration_id=reg.id) }}">
+            QR Pass
+        </a>
+
+
+        {% if reg.attended %}
+
+        <a class="btn btn-primary btn-small"
+           href="{{ url_for('certificate', registration_id=reg.id) }}">
+            Certificate
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        You haven't registered for an event yet.
+
+        <a href="{{ url_for('events') }}">
+            Explore events
+        </a>.
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

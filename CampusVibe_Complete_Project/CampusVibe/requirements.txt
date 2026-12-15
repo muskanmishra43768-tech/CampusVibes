@@ -4,3 +4,5 @@ Werkzeug>=3.0
 qrcode[pil]>=7.4
 reportlab>=4.0
 itsdangerous>=2.1
+gunicorn>=22.0
+psycopg[binary]>=3.2
