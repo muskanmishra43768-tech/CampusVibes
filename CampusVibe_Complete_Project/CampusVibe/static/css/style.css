@@ -1950,3 +1950,63 @@ html {
         min-height: 270px;
     }
 }
+/* HOME PAGE PREMIUM ENTRANCE ANIMATION */
+
+@keyframes homeEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sunPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+.hero-copy {
+    animation: homeEntrance 1s ease both;
+}
+
+.hero-art {
+    animation: homeEntrance 1.2s ease both;
+}
+
+.hero-art .sun-disc {
+    animation: sunPulse 6s ease-in-out infinite;
+}
+
+.hero-copy .eyebrow {
+    animation: homeEntrance 0.7s ease both;
+}
+
+.hero-actions {
+    animation: homeEntrance 1.3s ease both;
+}
+
+.hero-proof {
+    animation: homeEntrance 1.5s ease both;
+}
+
+.join-banner {
+    animation: homeEntrance 1s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy,
+    .hero-art,
+    .hero-art .sun-disc,
+    .hero-actions,
+    .hero-proof,
+    .join-banner {
+        animation: none !important;
+    }
+}
