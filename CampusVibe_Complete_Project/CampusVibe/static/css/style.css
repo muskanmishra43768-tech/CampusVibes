@@ -1345,3 +1345,146 @@ footer small {
         font-size: 11px;
     }
 }
+/* ======================================
+   CAMPUSVIBE - AESTHETIC WATERMARK DESIGN
+====================================== */
+
+body {
+    background-color: #fffaf4;
+    background-image:
+        radial-gradient(circle at 10% 15%, rgba(232, 155, 117, 0.12), transparent 25%),
+        radial-gradient(circle at 90% 35%, rgba(245, 198, 164, 0.15), transparent 28%),
+        radial-gradient(circle at 40% 90%, rgba(201, 110, 75, 0.08), transparent 25%);
+}
+
+/* Decorative watermark */
+
+.page-wrap {
+    position: relative;
+    isolation: isolate;
+}
+
+.page-wrap::before {
+    content: "🎓       ✦       📚       ☀️       🌼       ✨       🎵";
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    font-size: 34px;
+    line-height: 180px;
+    letter-spacing: 35px;
+    opacity: 0.10;
+    overflow: hidden;
+    word-break: break-all;
+}
+
+/* Home page decorations */
+
+.hero-copy::after {
+    content: "✦  ☀️  ✨";
+    display: block;
+    margin-top: 25px;
+    color: #c96e4b;
+    font-size: 25px;
+    letter-spacing: 12px;
+    opacity: 0.7;
+}
+
+/* Event cards */
+
+.event-card {
+    position: relative;
+}
+
+.event-card:nth-child(4n+1) .event-cover::after {
+    content: "🎓";
+}
+
+.event-card:nth-child(4n+2) .event-cover::after {
+    content: "🎤";
+}
+
+.event-card:nth-child(4n+3) .event-cover::after {
+    content: "🎨";
+}
+
+.event-card:nth-child(4n) .event-cover::after {
+    content: "🏆";
+}
+
+.event-cover::after {
+    font-size: 38px;
+    align-self: center;
+    opacity: 0.8;
+}
+
+/* About page */
+
+.feature-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-box:nth-child(1)::after {
+    content: "📚";
+}
+
+.feature-box:nth-child(2)::after {
+    content: "🎓";
+}
+
+.feature-box:nth-child(3)::after {
+    content: "✨";
+}
+
+.feature-box::after {
+    position: absolute;
+    right: 18px;
+    bottom: 12px;
+    font-size: 42px;
+    opacity: 0.25;
+}
+
+/* Dashboard decorations */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "✦";
+    position: absolute;
+    right: 18px;
+    bottom: 8px;
+    font-size: 35px;
+    color: #e9b092;
+    opacity: 0.5;
+}
+
+/* Form decoration */
+
+.form-card {
+    background-image:
+        radial-gradient(circle at 100% 0%, rgba(245, 198, 164, 0.16), transparent 30%);
+}
+
+/* Join banner */
+
+.join-banner {
+    position: relative;
+    overflow: hidden;
+}
+
+.join-banner::after {
+    content: "✦  ✨  ☀️";
+    position: absolute;
+    right: 25px;
+    bottom: 10px;
+    font-size: 40px;
+    opacity: 0.25;
+    pointer-events: none;
+}
