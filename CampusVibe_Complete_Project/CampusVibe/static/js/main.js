@@ -4,15 +4,8 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // MOBILE NAVIGATION
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
-
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("show");
-        });
-    }
+   
+    
 
     // CLOSE MOBILE MENU AFTER CLICKING A LINK
     if (navLinks) {
