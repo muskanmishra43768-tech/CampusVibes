@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Event Categories{% endblock %}
+
+{% block content %}
+
+<section class="subhero">
+    <span class="eyebrow">EXPLORE YOUR INTERESTS</span>
+    <h1>Find your <em>vibe.</em></h1>
+    <p>Explore college events according to your interests and discover something exciting.</p>
+</section>
+
+<section class="category-page">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">BROWSE CATEGORIES</span>
+            <h2>What are you interested in?</h2>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+
+        <a class="feature-box category-box" href="{{ url_for('events', category='Technical') }}">
+            <div class="about-feature-icon">💻</div>
+            <h3>Technical</h3>
+            <p>Coding competitions, hackathons and technology events.</p>
+            <span class="text-link">Explore events ↗</span>
+        </a>
+
+        <a class="feature-box category-box" href="{{ url_for('events', category='Cultural') }}">
+            <div class="about-feature-icon">🎭</div>
+            <h3>Cultural</h3>
+            <p>Dance, music, drama, festivals and creative activities.</p>
+            <span class="text-link">Explore events ↗</span>
+        </a>
+
+        <a class="feature-box category-box" href="{{ url_for('events', category='Sports') }}">
+            <div class="about-feature-icon">🏆</div>
+            <h3>Sports</h3>
+            <p>Sports competitions, tournaments and fitness activities.</p>
+            <span class="text-link">Explore events ↗</span>
+        </a>
+
+        <a class="feature-box category-box" href="{{ url_for('events', category='Workshop') }}">
+            <div class="about-feature-icon">🛠️</div>
+            <h3>Workshop</h3>
+            <p>Practical learning sessions and skill development programs.</p>
+            <span class="text-link">Explore events ↗</span>
+        </a>
+
+        <a class="feature-box category-box" href="{{ url_for('events', category='Seminar') }}">
+            <div class="about-feature-icon">🎤</div>
+            <h3>Seminar</h3>
+            <p>Guest lectures, expert talks and educational sessions.</p>
+            <span class="text-link">Explore events ↗</span>
+        </a>
+
+        <a class="feature-box category-box" href="{{ url_for('events', category='Other') }}">
+            <div class="about-feature-icon">✨</div>
+            <h3>Other Events</h3>
+            <p>Discover more activities happening in your college.</p>
+            <span class="text-link">Explore events ↗</span>
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
